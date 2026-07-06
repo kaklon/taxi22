@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Визитка водителя такси с контактами и реквизитами для оплаты.">
+  <title>Ваш водитель | Визитка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__orb ambient__orb--gold"></span>
+    <span class="ambient__orb ambient__orb--graphite"></span>
+    <span class="ambient__line"></span>
+  </div>
+
+  <main class="page-shell">
+    <section class="hero-card reveal" aria-labelledby="hero-title">
+      <div class="hero-card__shine" aria-hidden="true"></div>
+      <div class="hero-card__top">
+        <span class="status-pill">На связи</span>
+      </div>
+
+      <figure class="car-photo" aria-label="Автомобиль водителя">
+        <img src="assets/car.png" alt="Автомобиль водителя" loading="eager">
+      </figure>
+
+      <div class="hero-card__content">
+        <h1 id="hero-title" data-driver-name>Ваш водитель</h1>
+        <p data-driver-subtitle>Комфортные поездки по городу</p>
+      </div>
+    </section>
+
+    <section class="contacts-section reveal" aria-labelledby="contacts-title">
+      <div class="section-heading">
+        <p class="section-kicker">Контакты</p>
+        <h2 id="contacts-title">Связаться с водителем</h2>
+      </div>
+
+      <div class="phone-card">
+        <div class="phone-card__content">
+          <span class="phone-card__label">Номер телефона</span>
+          <a class="phone-card__number" href="#" data-phone-text>+7 999 000-00-00</a>
+        </div>
+        <button class="copy-button phone-card__copy" type="button" data-phone-copy>Скопировать</button>
+      </div>
+    </section>
+
+    <section class="payment-section reveal" aria-labelledby="payment-title">
+      <div class="section-heading">
+        <p class="section-kicker">Оплата</p>
+        <h2 id="payment-title">Реквизиты для перевода</h2>
+      </div>
+
+      <div class="payment-grid" id="paymentCards" aria-live="polite"></div>
+    </section>
+
+    <section class="thanks-section reveal" aria-label="Благодарность">
+      <p>Спасибо за поездку!</p>
+      <span>Хорошего дня и безопасной дороги</span>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

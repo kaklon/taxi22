@@ -1,0 +1,631 @@
+:root {
+  --bg: #08090d;
+  --card: rgba(20, 22, 30, 0.72);
+  --card-strong: rgba(25, 27, 36, 0.9);
+  --gold: #d8b76a;
+  --gold-light: #ffe4a0;
+  --line: rgba(255, 228, 160, 0.18);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --text: #f7f2e8;
+  --muted: #aaa495;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --radius: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(216, 183, 106, 0.2), transparent 38rem),
+    radial-gradient(circle at 0% 22%, rgba(118, 122, 132, 0.16), transparent 26rem),
+    linear-gradient(145deg, #06070a 0%, #0c0e14 45%, #09090d 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 72%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 72%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient__orb {
+  position: absolute;
+  display: block;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 999px;
+  filter: blur(42px);
+  opacity: 0.36;
+  animation: floatOrb 12s var(--ease) infinite alternate;
+}
+
+.ambient__orb--gold {
+  top: 4rem;
+  right: -6rem;
+  background: rgba(216, 183, 106, 0.42);
+}
+
+.ambient__orb--graphite {
+  bottom: 10rem;
+  left: -7rem;
+  background: rgba(95, 105, 125, 0.28);
+  animation-delay: -5s;
+}
+
+.ambient__line {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 1px;
+  height: 70vh;
+  background: linear-gradient(to bottom, transparent, rgba(255, 228, 160, 0.28), transparent);
+  transform: rotate(18deg);
+  opacity: 0.48;
+}
+
+.page-shell {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 22px 16px 34px;
+}
+
+.hero-card {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02) 38%),
+    linear-gradient(140deg, rgba(216, 183, 106, 0.13), transparent 46%),
+    var(--card);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+.hero-card::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  content: "";
+  background:
+    radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 16%), rgba(255, 228, 160, 0.2), transparent 18rem),
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.1) 36%, transparent 53%);
+  opacity: 0.86;
+  transition: background 180ms ease;
+}
+
+.hero-card::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(to top, rgba(8, 9, 13, 0.94), rgba(8, 9, 13, 0.58), transparent);
+}
+
+.hero-card__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(110deg, transparent 0%, transparent 28%, rgba(255, 232, 172, 0.14) 42%, transparent 56%, transparent 100%);
+  transform: translateX(-120%);
+  animation: cardShimmer 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-card__top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px;
+}
+
+.section-kicker {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.status-pill::before {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #69e49c;
+  box-shadow: 0 0 18px rgba(105, 228, 156, 0.8);
+  content: "";
+}
+
+.car-photo {
+  position: absolute;
+  top: 78px;
+  left: 18px;
+  right: 18px;
+  z-index: 1;
+  height: 260px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  background: #17191f;
+  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.38);
+  transform: translateY(0);
+  animation: softLift 6s var(--ease) infinite alternate;
+}
+
+.car-photo::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 64% 30%, rgba(255, 228, 160, 0.15), transparent 13rem),
+    linear-gradient(to bottom, rgba(8, 9, 13, 0.02), rgba(8, 9, 13, 0.36));
+}
+
+.car-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-card__content {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 24px;
+  z-index: 4;
+}
+
+.hero-card h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.hero-card p {
+  max-width: 19rem;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+.contacts-section,
+.payment-section,
+.thanks-section {
+  margin-top: 14px;
+}
+
+.section-heading {
+  margin: 0 0 12px;
+  padding: 0 2px;
+}
+
+.section-heading h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.35rem, 6vw, 2rem);
+  line-height: 1.1;
+}
+
+.phone-card,
+.payment-card,
+.thanks-section {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.26);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.phone-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 76px;
+  padding: 14px;
+}
+
+.phone-card__content {
+  min-width: 0;
+}
+
+.phone-card__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.phone-card__number {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--gold-light);
+  font-size: clamp(1.08rem, 5.2vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.payment-card {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+}
+
+.payment-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(circle at 82% 0%, var(--bank-glow, rgba(216, 183, 106, 0.18)), transparent 11rem);
+}
+
+.payment-card__head,
+.requisite-row {
+  position: relative;
+  z-index: 1;
+}
+
+.payment-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bank-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bank-logo {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.bank-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bank-name {
+  overflow: hidden;
+  font-size: 1.04rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bank-label {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.requisite-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.requisite-meta {
+  min-width: 0;
+}
+
+.requisite-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.requisite-value {
+  display: block;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.copy-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 228, 160, 0.22);
+  border-radius: 999px;
+  background: rgba(216, 183, 106, 0.08);
+  color: var(--gold-light);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  transition: transform 180ms var(--ease), background 180ms ease, border-color 180ms ease;
+}
+
+.copy-button:hover,
+.copy-button:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(255, 228, 160, 0.42);
+  background: rgba(216, 183, 106, 0.14);
+}
+
+.copy-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.copy-button.is-copied {
+  animation: copyPulse 420ms var(--ease);
+}
+
+.phone-card__copy {
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+.thanks-section {
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.thanks-section p {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: clamp(1.45rem, 7vw, 2.3rem);
+  font-weight: 950;
+  line-height: 1.05;
+}
+
+.thanks-section span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 228, 160, 0.28);
+  border-radius: 999px;
+  background: rgba(18, 19, 25, 0.92);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  color: var(--gold-light);
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 220ms ease, transform 220ms var(--ease);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatOrb {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-22px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes cardShimmer {
+  0%,
+  58% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes softLift {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes copyPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding: 34px 22px 52px;
+  }
+
+  .hero-card {
+    min-height: 520px;
+  }
+
+  .car-photo {
+    height: 310px;
+  }
+
+  .payment-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .payment-card {
+    padding: 16px;
+  }
+
+  .requisite-row {
+    grid-template-columns: 1fr;
+  }
+
+  .copy-button {
+    width: 100%;
+  }
+
+  .phone-card__copy {
+    width: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    padding-inline: 12px;
+  }
+
+  .hero-card {
+    min-height: 430px;
+  }
+
+  .hero-card__top {
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .car-photo {
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    height: 220px;
+  }
+
+  .hero-card__content {
+    left: 14px;
+    right: 14px;
+  }
+
+  .phone-card {
+    grid-template-columns: 1fr;
+  }
+
+  .phone-card__number {
+    white-space: normal;
+  }
+
+  .phone-card__copy {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
